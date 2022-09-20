@@ -23,10 +23,12 @@ DSO Host
 The DSO Host is the singular Dark Sun Online server which players would connect to.  Info on this piece is scarce but a few quotes from some sources help to illuminate what's happening internally:
 
 > There was a project to reproduce the server 20 years ago that ended up floundering with no progress made, in part due to the server producing binary chunks of client state that had to be loaded for the game to initiialize. Interestingly the game was actually peer to peer once running, only the initial client authentication and player state were stored on the server, and players were then notified of each other's addresses with the first player in a region becoming the host for that area.
-[https://www.myabandonware.com/game/ad-d-dark-sun-online-crimson-sands-ark]
+
+[https://www.myabandonware.com/game/ad-d-dark-sun-online-crimson-sands-ark](https://www.myabandonware.com/game/ad-d-dark-sun-online-crimson-sands-ark)
 
 > ...These problems came as a result of taking a stand-alone game and turning it into a multiplayer game with a peer-to-peer networking system. Game logic then ran locally on the client, rather than on the host. Rich Donnelly has a little more insight on this, and explains it thusly: "The game environment itself, having been converted from a stand-alone product to an online product, left the game with most of the logic running on the user side. The host itself merely transfers the information back and forth between all the players, keeping everyone in a huge loop of data sets. This causes some serious problems with hacking, as people could use editors on their local machines and change critical data.
-[https://web.archive.org/web/20210923151200/http://www.gamasutra.com/view/feature/3235/]
+
+[https://web.archive.org/web/20210923151200/http://www.gamasutra.com/view/feature/3235/](https://web.archive.org/web/20210923151200/http://www.gamasutra.com/view/feature/3235/)
 
 Some sites erroneously state that the game is "peer to peer", which is possibly true (investigation pending) but not in the sense that we usually think of a "peer to peer" game today.  The DSO server takes a more active role here, being the central coordination point for player login / character save+load / transfer between regions.  Much of the game logic itself seems to run client-side (e.g. players moving their inventory items around, opening chests, battling, etc) rather than a modernized MMO in which all logic is on the server.  This should make it easier to build a replacement, but it is unfortunately not as straightforward as _just_ a matchmaking server.
 
@@ -34,7 +36,7 @@ DSO Client
 ----------
 There are multiple versions of the DSO client.  A version 1.0 release was apparently produced on CD and sold at retail; this version includes an opening video cutscene that was not available in subsequent (online) releases.  Other (later) versions were distributed by TEN.
 
-The game underwent some development during its lifespan, as MMOs do, with at least these version releases.  New versions were packaged as `DSOZIP.EXE`.  It would be nice to collect as many of these as possible, to have a more complete game release history.  The version at [https://www.myabandonware.com/game/ad-d-dark-sun-online-crimson-sands-ark] seems to be a .zip of someone's DSO installation at the time.
+The game underwent some development during its lifespan, as MMOs do, with at least these version releases.  New versions were packaged as `DSOZIP.EXE`.  It would be nice to collect as many of these as possible, to have a more complete game release history.  The version at [https://www.myabandonware.com/game/ad-d-dark-sun-online-crimson-sands-ark](https://www.myabandonware.com/game/ad-d-dark-sun-online-crimson-sands-ark) seems to be a .zip of someone's DSO installation at the time.
 
 List of known versions:
 * Version 1.0 (CD)
@@ -43,9 +45,9 @@ List of known versions:
 * Version 1.7 (1997-09-05)
 * Version 1.8 (1997-10-10)
 * Version 2.0 (1997-12-18)
-[https://web.archive.org/web/19980115084659fw_/http://www.ten.net/games/darksunonline/files.html]
+[https://web.archive.org/web/19980115084659fw_/http://www.ten.net/games/darksunonline/files.html](https://web.archive.org/web/19980115084659fw_/http://www.ten.net/games/darksunonline/files.html)
 * Version 2.5 (1998-07-17)
-[https://web.archive.org/web/19990202142529/http://www.ten.net/aboutten/pressreleases/980717a.html]
+[https://web.archive.org/web/19990202142529/http://www.ten.net/aboutten/pressreleases/980717a.html](https://web.archive.org/web/19990202142529/http://www.ten.net/aboutten/pressreleases/980717a.html)
 
 DSO Client is a Win16 application - it will even run under Windows 3.11 - but requires `WINSOCK.DLL` which was not commonly provided until Windows 95.  On launch, it loads the `tenaddr.ini` file and tries to connect to the ip / port combination listed, with a message like this:
 ```

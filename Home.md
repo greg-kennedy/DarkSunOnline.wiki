@@ -57,9 +57,10 @@ DSO Client is a Win16 application - it will even run under Windows 3.11 - but re
 \x14\x00DSIT\n\x00\x00\x00553793965\x00
 ```
 
-2 bytes Payload Length (20 bytes)
-"DSIT\n" action (Dark Sun IniT maybe?)
-"553793965" (user token, from `tenaddr.ini`)
+which contains (at least):
+*  2 bytes Message Length (20 bytes)
+* "DSIT\n" action (Dark Sun IniT maybe?)
+* "553793965" (user token, from `tenaddr.ini`)
 
 At this point it expects the server to respond with appropriate message (login accepted, here's the character list, whatever).  **This portion requires a lot of debugging / reverse-engineering to determine expected server responses**.  Debugging Win16 applications is difficult as many Windows tools are 32-bit only (OllyDbg), and while you can attach to NTVDM it is an extra layer of abstraction which makes debugging tedious.
 

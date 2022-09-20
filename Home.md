@@ -48,11 +48,15 @@ List of known versions:
 [https://web.archive.org/web/19980115084659fw_/http://www.ten.net/games/darksunonline/files.html](https://web.archive.org/web/19980115084659fw_/http://www.ten.net/games/darksunonline/files.html)
 * Version 2.5 (1998-07-17)
 [https://web.archive.org/web/19990202142529/http://www.ten.net/aboutten/pressreleases/980717a.html](https://web.archive.org/web/19990202142529/http://www.ten.net/aboutten/pressreleases/980717a.html)
+* Version 2.6 (1998-08-17)
+* Version 2.7
+[https://web.archive.org/web/19990223211020/http://www.ten.net:80/games/darksunonline/files.html](https://web.archive.org/web/19990223211020/http://www.ten.net:80/games/darksunonline/files.html)
 
 DSO Client is a Win16 application - it will even run under Windows 3.11 - but requires `WINSOCK.DLL` which was not commonly provided until Windows 95.  On launch, it loads the `tenaddr.ini` file and tries to connect to the ip / port combination listed, with a message like this:
 ```
 \x14\x00DSIT\n\x00\x00\x00553793965\x00
 ```
+
 2 bytes Payload Length (20 bytes)
 "DSIT\n" action (Dark Sun IniT maybe?)
 "553793965" (user token, from `tenaddr.ini`)

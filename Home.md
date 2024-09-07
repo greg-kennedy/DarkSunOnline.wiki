@@ -39,19 +39,21 @@ There are multiple versions of the DSO client.  A version 1.0 release was appare
 The game underwent some development during its lifespan, as MMOs do, with at least these version releases.  New versions were packaged as `DSOZIP.EXE`.  It would be nice to collect as many of these as possible, to have a more complete game release history.  The version at [https://www.myabandonware.com/game/ad-d-dark-sun-online-crimson-sands-ark](https://www.myabandonware.com/game/ad-d-dark-sun-online-crimson-sands-ark) seems to be a .zip of someone's DSO installation at the time.
 
 List of known versions:
-* Version 1.0 (CD) [https://archive.org/details/DSOV1_0](https://archive.org/details/DSOV1_0)
-* Version 1.0 (Download) [https://archive.org/details/Total_Entertainment_Network_Play_the_Planet_USA](https://archive.org/details/Total_Entertainment_Network_Play_the_Planet_USA) - install from this TEN CD
+* Version 1.0
+  * CD with Redbook audio: [https://archive.org/details/DSOV1_0](https://archive.org/details/DSOV1_0)
+  * TEN CD with installer: [https://archive.org/details/Total_Entertainment_Network_Play_the_Planet_USA](https://archive.org/details/Total_Entertainment_Network_Play_the_Planet_USA)
+  * Loose files: [https://archive.org/details/add-dark-sun-online-crimson-sands-win-en](https://archive.org/details/add-dark-sun-online-crimson-sands-win-en)
 * Version 1.5
 * Version 1.6
 * Version 1.7 (1997-09-05)
 * Version 1.8 (1997-10-10)
 * Version 2.0 (1997-12-18)
-[https://web.archive.org/web/19980115084659fw_/http://www.ten.net/games/darksunonline/files.html](https://web.archive.org/web/19980115084659fw_/http://www.ten.net/games/darksunonline/files.html)
+  * Info only: [https://web.archive.org/web/19980115084659fw_/http://www.ten.net/games/darksunonline/files.html](https://web.archive.org/web/19980115084659fw_/http://www.ten.net/games/darksunonline/files.html)
 * Version 2.5 (1998-07-17)
-[https://web.archive.org/web/19990202142529/http://www.ten.net/aboutten/pressreleases/980717a.html](https://web.archive.org/web/19990202142529/http://www.ten.net/aboutten/pressreleases/980717a.html)
+  * Info only: [https://web.archive.org/web/19990202142529/http://www.ten.net/aboutten/pressreleases/980717a.html](https://web.archive.org/web/19990202142529/http://www.ten.net/aboutten/pressreleases/980717a.html)
 * Version 2.6 (1998-08-17)
 * Version 2.7
-[https://web.archive.org/web/19990223211020/http://www.ten.net:80/games/darksunonline/files.html](https://web.archive.org/web/19990223211020/http://www.ten.net:80/games/darksunonline/files.html)
+  * Info only: [https://web.archive.org/web/19990223211020/http://www.ten.net:80/games/darksunonline/files.html](https://web.archive.org/web/19990223211020/http://www.ten.net:80/games/darksunonline/files.html)
 
 DSO Client is a Win16 application - it will even run under Windows 3.11 - but requires `WINSOCK.DLL` which was not commonly provided until Windows 95.  On launch, it loads the `tenaddr.ini` file and tries to connect to the ip / port combination listed, with a message like this:
 ```

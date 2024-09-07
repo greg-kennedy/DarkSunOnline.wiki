@@ -39,7 +39,8 @@ There are multiple versions of the DSO client.  A version 1.0 release was appare
 The game underwent some development during its lifespan, as MMOs do, with at least these version releases.  New versions were packaged as `DSOZIP.EXE`.  It would be nice to collect as many of these as possible, to have a more complete game release history.  The version at [https://www.myabandonware.com/game/ad-d-dark-sun-online-crimson-sands-ark](https://www.myabandonware.com/game/ad-d-dark-sun-online-crimson-sands-ark) seems to be a .zip of someone's DSO installation at the time.
 
 List of known versions:
-* Version 1.0 (CD)
+* Version 1.0 (CD) [https://archive.org/details/DSOV1_0](https://archive.org/details/DSOV1_0)
+* Version 1.0 (Download) [https://archive.org/details/Total_Entertainment_Network_Play_the_Planet_USA](https://archive.org/details/Total_Entertainment_Network_Play_the_Planet_USA) - install from this TEN CD
 * Version 1.5
 * Version 1.6
 * Version 1.7 (1997-09-05)

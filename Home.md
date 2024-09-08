@@ -67,4 +67,6 @@ which contains (at least):
 
 At this point it expects the server to respond with appropriate message (login accepted, here's the character list, whatever).  **This portion requires a lot of debugging / reverse-engineering to determine expected server responses**.  Debugging Win16 applications is difficult as many Windows tools are 32-bit only (OllyDbg), and while you can attach to NTVDM it is an extra layer of abstraction which makes debugging tedious.
 
+**[More details on getting reverse-engineering tools working on the client.](Client-Disassembly)**
+
 Connection logs are written to `connect.txt` which may help in diagnosing issues.

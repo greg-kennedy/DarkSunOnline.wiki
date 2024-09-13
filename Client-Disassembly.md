@@ -6,3 +6,9 @@ RE tools will only disassemble the 16-bit code, as they're unaware of the 32-bit
 
 [Mr. Crowbar histogram](https://github.com/moralrecordings/mrcrowbar) of `MDARK.EXE`. Gray areas are plaintext blocks, the brightly colored are likely machine code.  There's only 22kb of win16 code, and yet most of the 2.4mb exe looks like code.
 ![mrchist](https://github.com/user-attachments/assets/dbc499fc-15e9-4595-9e69-4cc71e615068)
+
+# Debug Information
+Version 1.0 of `MDARK.EXE`, built with a version of Watcom C++, includes debug information!  Using OpenWatcom 1.9 with `wdump.exe` we can get EXE information but also the debug symbols in a usable pattern.
+
+[Output of wdump.exe -a mdark.exe: executable info](https://github.com/user-attachments/files/16988248/mdark-a.txt)
+[Output of wdump.exe -d mdark.exe: debug info](https://github.com/user-attachments/files/16988249/mdark-d.txt)

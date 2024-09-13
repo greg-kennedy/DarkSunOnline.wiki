@@ -10,5 +10,5 @@ RE tools will only disassemble the 16-bit code, as they're unaware of the 32-bit
 # Debug Information
 Version 1.0 of `MDARK.EXE`, built with a version of Watcom C++, includes debug information!  Using OpenWatcom 1.9 with `wdump.exe` we can get EXE information but also the debug symbols in a usable pattern.
 
-[Output of wdump.exe -a mdark.exe: executable info](https://github.com/user-attachments/files/16988248/mdark-a.txt)
-[Output of wdump.exe -d mdark.exe: debug info](https://github.com/user-attachments/files/16988249/mdark-d.txt)
+* [Output of wdump.exe -a mdark.exe: executable info](https://github.com/user-attachments/files/16988248/mdark-a.txt)
+* [Output of wdump.exe -d mdark.exe: debug info](https://github.com/user-attachments/files/16988249/mdark-d.txt)

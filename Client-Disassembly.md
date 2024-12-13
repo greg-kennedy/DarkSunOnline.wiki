@@ -4,7 +4,7 @@ The win16 EXE loader will ask for n segments, which all have numbers. after load
 
 RE tools will only disassemble the 16-bit code, as they're unaware of the 32-bit loader function, and so a majority of the executable is not analyzed.  One way to crack this is to extract the 32-bit block from the executable, then load the .bin as bare x86 instructions to Ghidra.  A tool to do this is provided in the repository as [unwatcom.pl](https://github.com/greg-kennedy/DarkSunOnline/blob/main/unwatcom.pl) - usage is `unwatcom.pl mdark.exe mdark.bin` which produces an output file usable in Ghidra.
 
-[Mr. Crowbar histogram](https://github.com/moralrecordings/mrcrowbar) of `MDARK.EXE`. Gray areas are plaintext blocks, the brightly colored are likely machine code.  There's only 22kb of win16 code, and yet most of the 2.4mb exe looks like code.
+[Mr. Crowbar histogram](https://github.com/moralrecordings/mrcrowbar) of `MDARK.EXE`. Gray areas are plaintext blocks, the brightly colored are likely machine code.  There's only 22kb of win16 code.  The rest is 1.7mb of 32-bit code, and the remainder is debug information (see below).
 ![mrchist](https://github.com/user-attachments/assets/dbc499fc-15e9-4595-9e69-4cc71e615068)
 
 # Debug Information

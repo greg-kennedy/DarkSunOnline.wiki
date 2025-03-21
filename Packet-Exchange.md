@@ -14,6 +14,10 @@ Client Packets
 --------------
 A list of packets sent from the client follows.
 
+| ID | Meaning | Format | Notes |
+| -- | ------- | ------ | ----- |
+| dsRD | Read Memory Block | perm_id[uint32] block[fourCC] datatype[uint32] key[uint32] addr[uint32] len[uint32] | Reads a block from shared memory.  
+
 Server Packets
 --------------
 A table of packets sent from the server to the client follows.
@@ -30,9 +34,9 @@ A table of packets sent from the server to the client follows.
 | dsCX |  |
 | dsDI |  |
 | dsDP |  |
-| dsDT |  |
+| dsDT | Date / time | seconds[uint32] days[uint32] | Sets client date from the host - response to `DSDT` request |
 | dsGL |  |
-| dsHS |  |
+| dsHS | Host Message | message[PZSTR] | Display "Broadcast from host: <message>" in client chat |
 | dsMC |  |
 | dsMN |  |
 | dsNM |  |
@@ -41,12 +45,12 @@ A table of packets sent from the server to the client follows.
 | dsOE |  |
 | dsOW |  |
 | dsPS |  |
-| dsRD |  |
+| dsRD | Read Memory Block | <varies> | Reads a block from shared memory.  Response depends on the block "type". |
 | dsRG |  |
 | dsRI |  |
 | dsRL |  |
 | dsRS |  |
-| dsSL |  |
+| dsSL | Ping Reply | tick[uint32] | Send host tick count to client.  Reply to Ping request.  Also causes client to delete connect.txt logs |
 | dsSM |  |
 | dsSR |  |
 | dsWE |  |

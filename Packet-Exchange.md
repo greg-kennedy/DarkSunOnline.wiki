@@ -1,25 +1,24 @@
-Packet Information
-==================
+# Packet Information
+## Basic Format
 Client and server talk to one another via exchange of packets over TCP.  All packets take the form of 2 bytes length (little-endian short int), 4-bytes ASCII "id" (tag, etc), and then a variable sized payload.  Packets from the client to the server all have an id beginning with "DS" (capital letters), whereas server responses begin with "ds" (lowercase).
 
-Compression
------------
+Many data fields appear to be 32 bits long (i.e. uint32 aka DWORD).
+
+## Compression
 Packet transfers in either direction may be compressed by a form of [Run-Length Encoding](https://en.wikipedia.org/wiki/Run-length_encoding) to save bandwidth.  Compressed packets have the high bit of their length set, whereas uncompressed do not - hence, the maximum size of a packet is 0x7fff bytes.
 
 The compression only reduces sequences of 2 or more 0x00 values.  Runs of other values are not compressed.  Because most packets have a considerable number of 0-bytes, this saves space while being easy to (de)code.
 
 An example of the compression routines is available in [compression.py](https://github.com/greg-kennedy/DarkSunOnline/blob/main/DSOServer/compression.py), with usage in the corresponding `tests/` folder.
 
-Client Packets
---------------
+## Client Packets
 A list of packets sent from the client follows.
 
 | ID | Meaning | Format | Notes |
 | -- | ------- | ------ | ----- |
 | dsRD | Read Memory Block | perm_id[uint32] block[fourCC] datatype[uint32] key[uint32] addr[uint32] len[uint32] | Reads a block from shared memory.  
 
-Server Packets
---------------
+## Server Packets
 A table of packets sent from the server to the client follows.
 
 "PZSTR" in Format column means "uint32[length], NUL-terminated string [length]", i.e. Pascal + C-string
@@ -55,3 +54,18 @@ A table of packets sent from the server to the client follows.
 | dsSR |  |
 | dsWE |  |
 | dsWT |  |
+
+# Sequences
+Below are some observed packet exchange sequences. Note that server responses are being provided by prototype recreated server software, so which responses are sent, their ordering, and their contents are not authoritative.
+
+## Startup
+1. Client sends DSIT on connect
+2. Server responds dsIN
+3. Client sends DSNS, 2 DSWT (containing `PCQK` signature), DSPS, DSDT
+4. Server sends dsDT
+5. Client sends 4 DSRS (with different index numbers in the last DWORD), DSRD (containing `PCSA` signature)
+6. Server sends dsRD (containing `PCSA` signature)
+7. Client sends DSRD (containing `GLOB` signature)
+8. Server sends dsRD (containing `GLOB` signature)
+
+Steps 7 & 8 seem to repeat in order to exchange a sequence of GLOBs.

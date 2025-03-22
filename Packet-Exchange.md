@@ -4,6 +4,8 @@ Client and server talk to one another via exchange of packets over TCP.  All pac
 
 Many data fields appear to be 32 bits long (i.e. uint32 aka DWORD).
 
+Many strings are encoded as "uint32[length], NUL-terminated string [length]", i.e. Pascal + C-string. In the Format column of the tables below, these will be referred to via the shorthand "PZSTR". Note that `length` includes the null terminator.
+
 ## Compression
 Packet transfers in either direction may be compressed by a form of [Run-Length Encoding](https://en.wikipedia.org/wiki/Run-length_encoding) to save bandwidth.  Compressed packets have the high bit of their length set, whereas uncompressed do not - hence, the maximum size of a packet is 0x7fff bytes.
 
@@ -16,12 +18,13 @@ A list of packets sent from the client follows.
 
 | ID | Meaning | Format | Notes |
 | -- | ------- | ------ | ----- |
-| dsRD | Read Memory Block | perm_id[uint32] block[fourCC] datatype[uint32] key[uint32] addr[uint32] len[uint32] | Reads a block from shared memory.  
+| DSIT | Initialize TEN? | token[PZSTR] | Initial client packet, containing token from tenaddr.ini
+| DSNS | Name Select? | index[uint32] | TBD
+| DSRD | Read Memory Block | perm_id[uint32] block[fourCC] datatype[uint32] key[uint32] addr[uint32] len[uint32] | Reads a block from shared memory.
+| DSWT | Write Memory Block | perm_id[uint32] block[fourCC] _<additional data>_ | Writes 
 
 ## Server Packets
 A table of packets sent from the server to the client follows.
-
-"PZSTR" in Format column means "uint32[length], NUL-terminated string [length]", i.e. Pascal + C-string
 
 | ID | Meaning | Format | Notes |
 | -- | ------- | ------ | ----- |
@@ -54,6 +57,14 @@ A table of packets sent from the server to the client follows.
 | dsSR |  |
 | dsWE |  |
 | dsWT |  |
+
+## FourCC Codes ##
+`DSRD`/`DSWT` packets appear to contain 4-byte ASCII sequences that specify a content type. Observed values follow.
+| FourCC | Meaning | Format | Notes |
+| ------ | ------- | ------ | ----- |
+| GLOB | TBD | |
+| PCQK | TBD | |
+| PCSA | TBD | |
 
 # Sequences
 Below are some observed packet exchange sequences. Note that server responses are being provided by prototype recreated server software, so which responses are sent, their ordering, and their contents are not authoritative.

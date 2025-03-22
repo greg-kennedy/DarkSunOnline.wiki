@@ -18,11 +18,14 @@ A list of packets sent from the client follows.
 
 | ID | Meaning | Format | Notes |
 | -- | ------- | ------ | ----- |
+| DSDT | Date Time? | perm_id[uint32] | Request date and time from server? |
 | DSIT | Initialize TEN? | token[PZSTR] | Initial client packet, containing token from tenaddr.ini |
 | DSNS | Name Select? | index[uint32] | TBD |
+| DSPS | Position Set? | perm_id[uint32] type[uint32] x[uint32] y[uint32] reg[uint32] | TBD |
 | DSRD | Read Memory Block | perm_id[uint32] block[fourCC] datatype[uint32] key[uint32] addr[uint32] len[uint32] | Reads a block from shared memory |
-| DSWT | Write Memory Block | perm_id[uint32] block[fourCC] _<additional data>_ | Writes a block of data to shared memory |
-
+| DSRS | Read Seed? | perm_id[uint32] index[uint32] | Request random number generator seed with given index? |
+| DSSL | Send Live? | _[no data]_ | Appears to be a keep-alive/heartbeat packet |
+| DSWT | Write Memory Block | perm_id[uint32] block[fourCC] _[additional data]_ | Writes a block of data to shared memory |
 
 ## Server Packets
 A table of packets sent from the server to the client follows.
@@ -39,7 +42,7 @@ A table of packets sent from the server to the client follows.
 | dsDP |  |
 | dsDT | Date / time | seconds[uint32] days[uint32] | Sets client date from the host - response to `DSDT` request |
 | dsGL |  |
-| dsHS | Host Message | message[PZSTR] | Display "Broadcast from host: <message>" in client chat |
+| dsHS | Host Message | message[PZSTR] | Display "Broadcast from host: [message]" in client chat |
 | dsMC |  |
 | dsMN |  |
 | dsNM |  |
@@ -48,7 +51,7 @@ A table of packets sent from the server to the client follows.
 | dsOE |  |
 | dsOW |  |
 | dsPS |  |
-| dsRD | Read Memory Block | <varies> | Reads a block from shared memory.  Response depends on the block "type". |
+| dsRD | Read Memory Block | [varies] | Reads a block from shared memory.  Response depends on the block "type". |
 | dsRG |  |
 | dsRI |  |
 | dsRL |  |

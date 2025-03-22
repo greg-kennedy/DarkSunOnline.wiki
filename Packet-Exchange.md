@@ -18,10 +18,11 @@ A list of packets sent from the client follows.
 
 | ID | Meaning | Format | Notes |
 | -- | ------- | ------ | ----- |
-| DSIT | Initialize TEN? | token[PZSTR] | Initial client packet, containing token from tenaddr.ini
-| DSNS | Name Select? | index[uint32] | TBD
-| DSRD | Read Memory Block | perm_id[uint32] block[fourCC] datatype[uint32] key[uint32] addr[uint32] len[uint32] | Reads a block from shared memory.
-| DSWT | Write Memory Block | perm_id[uint32] block[fourCC] _<additional data>_ | Writes 
+| DSIT | Initialize TEN? | token[PZSTR] | Initial client packet, containing token from tenaddr.ini |
+| DSNS | Name Select? | index[uint32] | TBD |
+| DSRD | Read Memory Block | perm_id[uint32] block[fourCC] datatype[uint32] key[uint32] addr[uint32] len[uint32] | Reads a block from shared memory |
+| DSWT | Write Memory Block | perm_id[uint32] block[fourCC] _<additional data>_ | Writes a block of data to shared memory |
+
 
 ## Server Packets
 A table of packets sent from the server to the client follows.
@@ -62,9 +63,9 @@ A table of packets sent from the server to the client follows.
 `DSRD`/`DSWT` packets appear to contain 4-byte ASCII sequences that specify a content type. Observed values follow.
 | FourCC | Meaning | Format | Notes |
 | ------ | ------- | ------ | ----- |
-| GLOB | TBD | |
-| PCQK | TBD | |
-| PCSA | TBD | |
+| GLOB | TBD | TBD | TBD |
+| PCQK | TBD | TBD | TBD |
+| PCSA | TBD | TBD | TBD |
 
 # Sequences
 Below are some observed packet exchange sequences. Note that server responses are being provided by prototype recreated server software, so which responses are sent, their ordering, and their contents are not authoritative.

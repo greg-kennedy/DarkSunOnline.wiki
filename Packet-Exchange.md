@@ -67,8 +67,10 @@ A table of packets sent from the server to the client follows.
 | FourCC | Meaning | Format | Notes |
 | ------ | ------- | ------ | ----- |
 | GLOB | TBD | TBD | TBD |
+| PCIN | Player Character In (region)? | TBD | TBD |
+| PCOU | Player Character Out (of region)? | TBD | TBD |
 | PCQK | TBD | TBD | TBD |
-| PCSA | TBD | TBD | TBD |
+| PCSA | Player Character Save? | TBD | TBD |
 
 # Sequences
 Below are some observed packet exchange sequences. Note that server responses are being provided by prototype recreated server software, so which responses are sent, their ordering, and their contents are not authoritative.

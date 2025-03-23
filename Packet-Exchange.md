@@ -18,7 +18,7 @@ A list of packets sent from the client follows.
 
 | ID | Meaning | Format | Notes |
 | -- | ------- | ------ | ----- |
-| DSDT | Date Time? | perm_id[uint32] | Request date and time from server? |
+| DSDT | Date Time? | perm_id[uint32] | Request date and time from server? (Windows 3.x didn't have Internet time sync built-in) |
 | DSIT | Initialize TEN? | token[PZSTR] | Initial client packet, containing token from tenaddr.ini |
 | DSNS | Name Select? | index[uint32] | TBD |
 | DSPS | Position Set? | perm_id[uint32] type[uint32] x[uint32] y[uint32] reg[uint32] | TBD |
@@ -40,7 +40,7 @@ A table of packets sent from the server to the client follows.
 | dsCX |  |
 | dsDI |  |
 | dsDP |  |
-| dsDT | Date / time | seconds[uint32] days[uint32] | Sets client date from the host - response to `DSDT` request |
+| dsDT | Date / time | seconds[uint32] days[uint32] | Sets client date (epoch unknown) from the host in response to `DSDT` request |
 | dsGL |  |
 | dsHS | Host Message | message[PZSTR] | Display "Broadcast from host: [message]" in client chat |
 | dsMC |  |

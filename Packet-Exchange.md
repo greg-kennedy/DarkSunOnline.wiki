@@ -50,17 +50,17 @@ A table of packets sent from the server to the client follows.
 | dsNR |  |
 | dsOE |  |
 | dsOW |  |
-| dsPS |  |
+| dsPS | Set Position | perm_id[uint32], count[uint32], count x (unknown[uint32], x[uint32], y[uint32], region[uint32]) | Send a list of updated player positions. |
 | dsRD | Read Memory Block | [varies] | Reads a block from shared memory.  Response depends on the block "type". |
 | dsRG |  |
 | dsRI |  |
-| dsRL |  |
-| dsRS |  |
+| dsRL | Roll Dice | perm_id[uint32], slot_id[uint32], new_seed[uint32] | Advance and return new RNG seed for player + slot |
+| dsRS | Read Seed | perm_id[uint32], slot_id[uint32], seed[uint32] | Send RNG seed associated with this player + slot |
 | dsSL | Ping Reply | tick[uint32] | Send host tick count to client.  Reply to Ping request.  Also causes client to delete connect.txt logs |
 | dsSM |  |
 | dsSR |  |
-| dsWE |  |
-| dsWT |  |
+| dsWE | Write Error | perm_id[uint32], block[FourCC], index1[uint32], index2[uint32], key[uint32], length[uint32] | Negative ACK of attempted "broadcast write" |
+| dsWT | Write Success | perm_id[uint32], block[FourCC], index1[uint32], index2[uint32], key[uint32], length[uint32] | ACK of attempted "broadcast write" |
 
 ## FourCC Codes ##
 `DSRD`/`DSWT` packets appear to contain 4-byte ASCII sequences that specify a content type. Observed values follow.
